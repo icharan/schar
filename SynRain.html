@@ -3,11 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-
 <title>SYNOP Report Entry with Calculator & Converter</title>
 <style>
   * { box-sizing: border-box; }
-
   body {
     font-family: Arial, sans-serif;
     margin: 12px;
@@ -15,7 +13,6 @@
     color: #222;
     zoom: 1.00; /* Scales the entire page up to 125% by default */
   }
-
   .container {
     max-width: 1400px;
     margin: auto;
@@ -24,23 +21,19 @@
     border: 1px solid #ddd;
     border-radius: 10px;
   }
-
   h2 {
     font-size: 20px;
     margin: 0 0 14px;
   }
-
   .utc-area {
     margin-bottom: 14px;
   }
-
   .utc-area label {
     display: block;
     font-size: 12px;
     font-weight: bold;
     margin-bottom: 5px;
   }
-
   #utc {
     width: 105px;
     padding: 7px;
@@ -48,7 +41,6 @@
     border-radius: 5px;
     background: white;
   }
-
   /* Exactly 3 rows, with 9 boxes in each row */
   .synop-row {
     display: grid;
@@ -56,11 +48,9 @@
     gap: 7px;
     margin-bottom: 12px;
   }
-
   .field {
     min-width: 0;
   }
-
   .field label {
     display: block;
     font-size: 11px;
@@ -68,7 +58,6 @@
     margin-bottom: 4px;
     overflow-wrap: anywhere;
   }
-
   .field input {
     display: block;
     width: 100%;
@@ -79,19 +68,16 @@
     border: 1px solid #bbb;
     border-radius: 4px;
   }
-
   .field input:disabled {
     background: #e9edf1;
     color: #333;
     opacity: 1;
   }
-
   .preview-title {
     font-size: 13px;
     font-weight: bold;
     margin: 14px 0 6px;
   }
-
   #subject, #report {
     padding: 10px;
     background: #f0f2f4;
@@ -99,12 +85,10 @@
     overflow-wrap: anywhere;
     font-size: 13px;
   }
-
   #report {
     white-space: pre-wrap;
     word-break: break-word;
   }
-
   /* Tools Wrapper (Calculator + UTC to IST Converter + Image Box) */
   .tools-wrapper {
     display: flex;
@@ -112,7 +96,6 @@
     flex-wrap: wrap;
     margin-top: 16px;
   }
-
   .tool-box {
     padding: 12px;
     background: #eaeef2;
@@ -122,13 +105,11 @@
     min-width: 260px;
     max-width: 350px;
   }
-
   .tool-box h3 {
     font-size: 13px;
     margin: 0 0 8px 0;
     color: #333;
   }
-
   /* Two-Input Calculator Styles */
   .calc-content {
     font-size: 13px;
@@ -136,13 +117,11 @@
     flex-direction: column;
     gap: 8px;
   }
-
   .calc-row {
     display: flex;
     align-items: center;
     gap: 6px;
   }
-
   .calc-row input {
     padding: 6px;
     font-size: 12px;
@@ -151,12 +130,10 @@
     background: white;
     width: 100%;
   }
-
   .calc-buttons {
     display: flex;
     gap: 6px;
   }
-
   .calc-buttons button {
     flex: 1;
     padding: 7px;
@@ -167,19 +144,15 @@
     cursor: pointer;
     color: white;
   }
-
   .calc-btn-add {
     background: #1769aa;
   }
-
   .calc-btn-sub {
     background: #c0392b;
   }
-
   .calc-buttons button:hover {
     filter: brightness(0.9);
   }
-
   #calc-result {
     font-weight: bold;
     color: #222;
@@ -189,7 +162,6 @@
     border-radius: 4px;
     text-align: right;
   }
-
   /* UTC to IST Converter Styles */
   .converter-content {
     font-size: 13px;
@@ -197,13 +169,11 @@
     flex-direction: column;
     gap: 8px;
   }
-
   .converter-row {
     display: flex;
     align-items: center;
     gap: 6px;
   }
-
   .converter-row input {
     padding: 6px;
     font-size: 12px;
@@ -212,15 +182,12 @@
     background: white;
     text-align: center;
   }
-
   #conv-utc-hh {
     width: 50px;
   }
-
   #conv-utc-mm {
     width: 50px;
   }
-
   #ist-result {
     font-weight: bold;
     color: #1769aa;
@@ -231,7 +198,6 @@
     flex: 1;
     text-align: center;
   }
-
   /* Image Box & Zoom Styles */
   .image-content {
     display: flex;
@@ -243,7 +209,6 @@
     padding: 4px;
     min-height: 110px;
   }
-
   .image-content img {
     max-width: 100%;
     max-height: 120px;
@@ -252,11 +217,9 @@
     cursor: zoom-in;
     transition: transform 0.2s;
   }
-
   .image-content img:hover {
     transform: scale(1.03);
   }
-
   /* Modal Overlay for Zoomed Image */
   #imageModal {
     display: none;
@@ -271,20 +234,17 @@
     align-items: center;
     cursor: zoom-out;
   }
-
   #imageModal img {
     max-width: 90%;
     max-height: 90%;
     border-radius: 5px;
     box-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
   }
-
   .buttons {
     display: flex;
     gap: 10px;
     margin-top: 14px;
   }
-
   button.action-btn {
     flex: 1;
     padding: 11px;
@@ -294,21 +254,17 @@
     font-size: 14px;
     font-weight: bold;
   }
-
   #copyBtn {
     background: #1769aa;
     color: white;
   }
-
   #gmailBtn {
     background: #18864b;
     color: white;
   }
-
   button.action-btn:hover {
     filter: brightness(.94);
   }
-
   @media (max-width: 700px) {
     body { margin: 5px; }
     .container { padding: 8px; }
@@ -320,7 +276,6 @@
       font-size: 10px;
     }
   }
-
 /* Rainfall duration calculator - styles scoped to its own section */
 #rainfallTool {
     max-width: 650px;
@@ -387,9 +342,86 @@
     #rainfallTool { padding: 12px; }
 }
 
+
+/* Styles for the SYNOP Gmail Sender section */
+#synopGmailSender .container {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+            width: 90%;
+            max-width: 650px;
+            margin: 40px auto;
+        }
+        #synopGmailSender h2 {
+            text-align: center;
+            color: blue;
+            margin-bottom: 25px;
+        }
+        #synopGmailSender .buttons {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+        #synopGmailSender button {
+            padding: 16px 8px;
+            border: none;
+            border-radius: 7px;
+            background: green;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        button:hover {
+            background: black;
+        }
+        #synopGmailSender .ppbb-button {
+            background: #388e3c;
+        }
+        .ppbb-button:hover {
+            background: #1b5e20;
+        }
+        #synopGmailSender .report-button {
+            background: #1565c0;
+        }
+        .report-button:hover {
+            background: #0d47a1;
+        }
+        #synopGmailSender .synop-pilot-button {
+            background: #8e24aa;
+        }
+        .synop-pilot-button:hover {
+            background: #6a1b9a;
+        }
+        #synopGmailSender .upper-air-button {
+            background: #ef6c00;
+        }
+        .upper-air-button:hover {
+            background: #e65100;
+        }
+        #synopGmailSender .footer {
+            position: fixed;
+            right: 15px;
+            bottom: 10px;
+            font-size: 16px;
+            font-weight: bold;
+            color: blue;
+            letter-spacing: 1px;
+        }
+        @media (max-width: 500px) {
+            #synopGmailSender .buttons {
+                grid-template-columns: 1fr;
+            }
+            #synopGmailSender .footer {
+                font-size: 14px;
+                right: 10px;
+                bottom: 8px;
+            }
+        }
+    
 </style>
 </head>
-
 <body>
 <div class="container">
   <div class="utc-area">
@@ -405,20 +437,15 @@
       <option value="21">21 UTC</option>
     </select>
   </div>
-
   <div id="rows"></div>
-
   <div class="preview-title">Email subject</div>
   <div id="subject"></div>
-
   <div class="preview-title">Generated SYNOP report</div>
   <div id="report"></div>
-
   <div class="buttons">
     <button id="copyBtn" class="action-btn" type="button">Copy Report</button>
     <button id="gmailBtn" class="action-btn" type="button">Open Gmail</button>
   </div>
-
   <!-- Side-by-side Tools Widget -->
   <div class="tools-wrapper">
     <!-- Two-Input Calculator (Add & Subtract) -->
@@ -438,7 +465,6 @@
         <div id="calc-result">Result: 0</div>
       </div>
     </div>
-
     <!-- UTC to IST Converter -->
     <div class="tool-box">
       <h3>UTC to IST Converter</h3>
@@ -457,50 +483,42 @@
         </div>
       </div>
     </div>
-
     <!-- Image Box Widget -->
     <div class="tool-box">
       <h3>Reference Image</h3>
       <div class="image-content">
-        <img id="tool-image" src="SYNOP" alt="Reference Image" onclick="openModal()">
+        <img id="tool-image" src="[SYNOP](https://icharan.github.io/schar/SYNOP)" alt="Reference Image" onclick="openModal()">
       </div>
     </div>
   </div>
 </div>
-
 <!-- Fullscreen Zoom Modal -->
 <div id="imageModal" onclick="closeModal()">
-  <img id="modalImage" src="SYNOP" alt="Zoomed Reference Image">
+  <img id="modalImage" src="[SYNOP](https://icharan.github.io/schar/SYNOP)" alt="Zoomed Reference Image">
 </div>
-
 <script>
 const utcSelect = document.getElementById("utc");
 const rowsContainer = document.getElementById("rows");
-
 const commonGroups = [
   "AAXX", "YYGGiw", "IIiii", "iRiXhVV", "Nddff",
   "1snTTT", "2snTdTdTd", "3PoPoPoPo", "4PPPP", "7wwW1W2"
 ];
-
 const groups03 = [
   "8NhCLCMCH", "222//", "20000", "333", "1omax",
   "2omin", "57Cdaec", "58/59prchng", "6r/f",
   "8NsChshs1", "8NsChshs2", "8NsChshs3",
   "8NsChshs4", "555", "R24", "10seasonal"
 ];
-
 const groups12 = [
   "8NhCLCMCH", "222//", "20000", "333", "57Cdaec",
   "1omax", "58/59prchng", "6r/f",
   "8NsChshs1", "8NsChshs2", "8NsChshs3",
   "8NsChshs4"
 ];
-
 const otherGroups = [
   "8NhCLCMCH", "333", "57Cdaec", "58/59prchng",
   "6r/f", "8NsChshs1", "8NsChshs2", "8NsChshs3", "8NsChshs4"
 ];
-
 const fixedPrefixes = {
   "1snTTT": "10",
   "2snTdTdTd": "20",
@@ -509,15 +527,12 @@ const fixedPrefixes = {
   "1omax": "10",
   "2omin": "20",
 };
-
 const savedValues = {};
-
 function getGroups(utc) {
   if (utc === "03") return [...commonGroups, ...groups03];
   if (utc === "12") return [...commonGroups, ...groups12];
   return [...commonGroups, ...otherGroups];
 }
-
 function getDateParts() {
   const now = new Date();
   return {
@@ -526,54 +541,40 @@ function getDateParts() {
     year: now.getUTCFullYear()
   };
 }
-
 function getDateText() {
   const d = getDateParts();
   return `${d.day}.${d.month}.${d.year}`;
 }
-
 function getGroupValue(group, utc) {
   if (group === "AAXX") return "AAXX";
-
   const d = getDateParts();
-
   if (group === "YYGGiw") {
     let day = Number(d.day);
-
     if (utc === "21") {
       const previous = new Date();
       previous.setUTCDate(previous.getUTCDate());
       day = previous.getUTCDate();
     }
-
     return String(day).padStart(2, "0") + utc + "4";
   }
-
   if (group === "IIiii") return "43150";
-
   if (fixedPrefixes[group] !== undefined) {
     return fixedPrefixes[group] +
       (savedValues[utc + "_" + group] || "");
   }
-
   if (group === "333" || group === "555") return group;
-
   if ((utc === "03" || utc === "12") &&
       (group === "222//" || group === "20000")) {
     return group;
   }
-
   return savedValues[utc + "_" + group] || "";
 }
-
 function createField(group, utc) {
   const wrapper = document.createElement("div");
   wrapper.className = "field";
-
   const label = document.createElement("label");
   label.textContent = group;
   wrapper.append(label);
-
   // Add red sub-label for 7wwW1W2 group when UTC is even (00, 06, 12, 18)
   if (group === "7wwW1W2" && Number(utc) % 6 === 0) {
     const subLabel = document.createElement("span");
@@ -585,25 +586,20 @@ function createField(group, utc) {
     subLabel.style.fontWeight = "bold";
     wrapper.append(subLabel);
   }
-
   const input = document.createElement("input");
   input.type = "text";
   input.autocomplete = "off";
   input.value = getGroupValue(group, utc);
   input.setAttribute("aria-label", group);
-
   const isAutomatic = [
     "AAXX", "YYGGiw", "IIiii", "333", "555"
   ].includes(group);
-
   const isFixedSpecialGroup =
     (utc === "03" || utc === "12") &&
     (group === "222//" || group === "20000");
-
   if (isAutomatic || isFixedSpecialGroup) {
     input.disabled = true;
   }
-
   if (fixedPrefixes[group] !== undefined) {
     const prefix = fixedPrefixes[group];
     const totalLength = 5;
@@ -612,23 +608,18 @@ function createField(group, utc) {
       input.setAttribute("maxlength", totalLength);
     }
     input.placeholder = prefix;
-
     input.addEventListener("input", () => {
       let value = input.value;
-
       if (value.startsWith(prefix)) {
         value = value.slice(prefix.length);
       }
-
       if (value.length > userLen) {
         value = value.slice(0, userLen);
       }
-
       savedValues[utc + "_" + group] = value;
       input.value = prefix + value;
       updatePreview();
     });
-
     input.addEventListener("focus", () => {
       requestAnimationFrame(() => {
         input.setSelectionRange(
@@ -648,148 +639,113 @@ function createField(group, utc) {
       updatePreview();
     });
   }
-
   wrapper.append(input);
   return wrapper;
 }
-
 function renderForm() {
   const utc = utcSelect.value;
   const groups = getGroups(utc);
-
   rowsContainer.replaceChildren();
-
   for (let rowIndex = 0; rowIndex < 3; rowIndex++) {
     const row = document.createElement("div");
     row.className = "synop-row";
-
     for (let col = 0; col < 9; col++) {
       const group = groups[rowIndex * 9 + col];
       if (!group) continue;
       row.appendChild(createField(group, utc));
     }
-
     rowsContainer.appendChild(row);
   }
-
   updatePreview();
 }
-
 function getReport() {
   const utc = utcSelect.value;
   const groups = getGroups(utc);
-
   const firstLineGroups = [];
   const secondLineGroups = [];
   let foundIIiii = false;
-
   for (const group of groups) {
     const val = String(getGroupValue(group, utc)).trim();
     if (!val) continue;
-
     if (group === "IIiii") {
       foundIIiii = true;
     }
-
     if (!foundIIiii) {
       firstLineGroups.push(val);
     } else {
       secondLineGroups.push(val);
     }
   }
-
   let line1 = firstLineGroups.join(" ");
   let line2 = secondLineGroups.join(" ") + "=";
-
   return line1 + "\n" + line2;
 }
-
 function getSubject() {
   let date;
-
   if (utcSelect.value === "21") {
     const previousDay = new Date();
     previousDay.setUTCDate(previousDay.getUTCDate());
-
     const dd = String(previousDay.getUTCDate()).padStart(2, "0");
     const mm = String(previousDay.getUTCMonth() + 1).padStart(2, "0");
     const yyyy = previousDay.getUTCFullYear();
-
     date = `${dd}.${mm}.${yyyy}`;
   } else {
     date = getDateText();
   }
-
   return `${utcSelect.value}00 UTC SYNOP OF CWC VSK ` +
     `(43150) DATED ${date}`;
 }
-
 function updatePreview() {
   document.getElementById("subject").textContent = getSubject();
   document.getElementById("report").textContent = getReport();
 }
-
 /* Two-Input Calculation Function */
 function calculate(op) {
   let num1 = parseFloat(document.getElementById("calc-num1").value);
   let num2 = parseFloat(document.getElementById("calc-num2").value);
-
   if (isNaN(num1)) num1 = 0;
   if (isNaN(num2)) num2 = 0;
-
   let result = 0;
   if (op === "+") {
     result = num1 + num2;
   } else if (op === "-") {
     result = num1 - num2;
   }
-
   result = Math.round(result * 1000000) / 1000000;
   document.getElementById("calc-result").textContent = `Result: ${result}`;
 }
-
 /* UTC to IST Converter Function */
 function convertTime() {
   let hhInput = parseInt(document.getElementById("conv-utc-hh").value, 10);
   let mmInput = parseInt(document.getElementById("conv-utc-mm").value, 10);
-
   if (isNaN(hhInput)) hhInput = 0;
   if (isNaN(mmInput)) mmInput = 0;
-
   let totalMinutes = (hhInput * 60) + mmInput + 330;
   let dayShiftCount = Math.floor(totalMinutes / 1440);
   totalMinutes %= 1440;
   if (totalMinutes < 0) totalMinutes += 1440;
-
   let istHours = Math.floor(totalMinutes / 60);
   let istMinutes = totalMinutes % 60;
-
   let formattedHours = String(istHours).padStart(2, "0");
   let formattedMinutes = String(istMinutes).padStart(2, "0");
-
   let dayShiftText = dayShiftCount > 0 ? ` (+${dayShiftCount} Day)` : "";
   document.getElementById("ist-result").textContent = `${formattedHours}:${formattedMinutes} IST${dayShiftText}`;
 }
-
 /* Image Zoom Modal Functions */
 function openModal() {
   document.getElementById("imageModal").style.display = "flex";
 }
-
 function closeModal() {
   document.getElementById("imageModal").style.display = "none";
 }
-
 utcSelect.addEventListener("change", () => {
   renderForm();
   document.getElementById("conv-utc-hh").value = utcSelect.value;
   document.getElementById("conv-utc-mm").value = "00";
   convertTime();
 });
-
 document.getElementById("copyBtn").addEventListener("click", async () => {
   const text = getReport();
-
   try {
     await navigator.clipboard.writeText(text);
     alert("SYNOP report copied.");
@@ -800,66 +756,50 @@ document.getElementById("copyBtn").addEventListener("click", async () => {
     textarea.select();
     const copied = document.execCommand("copy");
     textarea.remove();
-
     alert(copied
       ? "SYNOP report copied."
       : "Copy failed. Please select and copy the report manually.");
   }
 });
-
 document.getElementById("gmailBtn").addEventListener("click", () => {
   const recipients = [
     "amsschennai@gmail.com",
     "apdata2021@gmail.com",
     "MCAMARAVATI.WS@imd.gov.in"
   ].join(",");
-
-  const url = "https://mail.google.com/mail/?view=cm&fs=1" +
+  const url = "https\://mail.google.com/mail/?view=cm&fs=1" +
     "&to=" + encodeURIComponent(recipients) +
     "&su=" + encodeURIComponent(getSubject()) +
     "&body=" + encodeURIComponent(getReport());
-
   window.open(url, "_blank", "noopener");
 });
-
 renderForm();
 convertTime();
 </script>
-
-
 <!-- Rainfall Duration Calculator added below the SYNOP tools -->
 <div id="rainfallTool">
     <div class="rain-info">Enter time in HHMM format</div>
-
     <div class="rain-row">
         <strong>Start Time</strong>
         <strong>End Time</strong>
         <strong>Duration</strong>
     </div>
-
     <div id="rainPeriods"></div>
-
     <button type="button" class="add" id="rainAddButton">+ Add Period</button>
     <button type="button" class="reset" id="rainResetButton">Reset</button>
-
     <div id="rainOutput"></div>
 </div>
-
-
 <script>
 (() => {
     // Observation period: today 08:30 to tomorrow 08:30 (IST).
     const observationStart = 8 * 60 + 30;
     const observationLength = 1440;
-
     const tool = document.getElementById("rainfallTool");
     const periods = tool.querySelector("#rainPeriods");
     const output = tool.querySelector("#rainOutput");
-
     function addRainRow() {
         const row = document.createElement("div");
         row.className = "rain-row";
-
         const start = document.createElement("input");
         start.type = "text";
         start.className = "start";
@@ -868,7 +808,6 @@ convertTime();
         start.inputMode = "numeric";
         start.autocomplete = "off";
         start.setAttribute("aria-label", "Rainfall start time");
-
         const end = document.createElement("input");
         end.type = "text";
         end.className = "end";
@@ -877,100 +816,78 @@ convertTime();
         end.inputMode = "numeric";
         end.autocomplete = "off";
         end.setAttribute("aria-label", "Rainfall end time");
-
         const duration = document.createElement("input");
         duration.type = "text";
         duration.className = "duration";
         duration.placeholder = "----";
         duration.readOnly = true;
         duration.setAttribute("aria-label", "Rainfall duration");
-
         row.append(start, end, duration);
         periods.appendChild(row);
-
         start.addEventListener("input", calculateRainfall);
         end.addEventListener("input", calculateRainfall);
     }
-
     function toMinutes(value) {
         if (!/^\d{4}$/.test(value)) return null;
-
         const hours = Number(value.substring(0, 2));
         const minutes = Number(value.substring(2, 4));
-
         if (hours > 23 || minutes > 59) return null;
         return hours * 60 + minutes;
     }
-
     function formatDuration(minutes) {
         const hours = Math.floor(minutes / 60);
         const mins = minutes % 60;
         return String(hours).padStart(2, "0") +
                String(mins).padStart(2, "0");
     }
-
     function getObservationMinute(value) {
         const minutes = toMinutes(value);
         if (minutes === null) return null;
         return (minutes - observationStart + 1440) % 1440;
     }
-
     function calculateRainfall() {
         let total = 0;
         let error = "";
         let hasCompletePeriod = false;
-
         const rows = periods.querySelectorAll(".rain-row");
-
         rows.forEach((row, index) => {
             const startText = row.querySelector(".start").value.trim();
             const endText = row.querySelector(".end").value.trim();
             const durationInput = row.querySelector(".duration");
-
             durationInput.value = "";
-
             if (startText === "" && endText === "") return;
             if (startText === "" || endText === "") return;
-
             let start = getObservationMinute(startText);
             let end = getObservationMinute(endText);
-
             if (start === null || end === null) {
                 error = "Invalid time in row " + (index + 1) +
                         ". Enter valid HHMM times.";
                 return;
             }
-
             if (end <= start) end += 1440;
-
             if (end > observationLength) {
                 error = "Row " + (index + 1) +
                         " is outside the 0830 to next day 0830 observation period.";
                 return;
             }
-
             const duration = end - start;
             durationInput.value = formatDuration(duration);
             total += duration;
             hasCompletePeriod = true;
         });
-
         if (error) {
             output.innerHTML = '<p class="error">' + error + '</p>';
             return;
         }
-
         if (total > observationLength) {
             output.innerHTML =
                 '<p class="error">Total duration exceeds 24 hours. Check the entered periods.</p>';
             return;
         }
-
         if (!hasCompletePeriod) {
             output.innerHTML = "";
             return;
         }
-
         output.innerHTML = `
             <div class="result">
                 <div class="total">
@@ -979,18 +896,228 @@ convertTime();
             </div>
         `;
     }
-
     tool.querySelector("#rainAddButton").addEventListener("click", addRainRow);
-
     tool.querySelector("#rainResetButton").addEventListener("click", () => {
         periods.innerHTML = "";
         output.innerHTML = "";
         for (let i = 0; i < 5; i++) addRainRow();
     });
-
     for (let i = 0; i < 5; i++) addRainRow();
 })();
 </script>
 
+<!-- SYNOP Gmail Sender added below the SYNOP report tools -->
+<div id="synopGmailSender">
+<div class="container">
+    <h2>SYNOP Gmail Sender</h2>
+    <div class="buttons">
+        <button onclick="openGmail('00')">00Z</button>
+        <button onclick="openGmail('03')">03Z</button>
+        <button onclick="openGmail('06')">06Z</button>
+        <button onclick="openGmail('09')">09Z</button>
+        <button onclick="openGmail('12')">12Z</button>
+        <button onclick="openGmail('15')">15Z</button>
+        <button onclick="openGmail('18')">18Z</button>
+        <button onclick="openGmail('21')">21Z</button>
+        <button class="ppbb-button" onclick="openPPBB('06')">
+            06Z LOW CLOUDS
+        </button>
+        <button class="ppbb-button" onclick="openPPBB('18')">
+            18Z NO LANTERNS
+        </button>
+        <button class="synop-pilot-button" onclick="openSynopPilot('06')">
+            06Z & PILOT
+        </button>
+        <button class="synop-pilot-button" onclick="openSynopPilot('18')">
+            18Z & PILOT
+        </button>
+        <button class="report-button" onclick="openDailyWeatherParameters()">
+            DAILY WEATHER PARAMETERS
+        </button>
+        <button class="report-button" onclick="openHWSRData()">
+            HWSR DATA
+        </button>
+        <button class="upper-air-button" onclick="openUpperAirMonthly()">
+            UPPER AIR MONTHLY
+        </button>
+    </div>
+</div>
+<div class="footer">
+    <i><b>Charan</b></i>
+</div>
+</div>
+<script>
+// SYNOP Gmail Sender functions
+function getTodayDate() {
+        const today = new Date();
+        const day =
+            String(today.getDate()).padStart(2, '0');
+        const month =
+            String(today.getMonth() + 1).padStart(2, '0');
+        const year =
+            today.getFullYear();
+        return `${day}.${month}.${year}`;
+    }
+    function openCompose(recipients, subject, body) {
+        body = body
+            .replace(/\r\n/g, "\n")
+            .replace(/\r/g, "\n")
+            .replace(/\n/g, "\r\n");
+        const gmailURL =
+            "https\://mail.google.com/mail/?" +
+            "view=cm" +
+            "&fs=1" +
+            "&to=" + encodeURIComponent(recipients) +
+            "&su=" + encodeURIComponent(subject) +
+            "&body=" + encodeURIComponent(body);
+        window.open(gmailURL, "_blank");
+    }
+    function openGmail(observationTime) {
+        const today = new Date();
+        const day =
+            String(today.getDate()).padStart(2, '0');
+        const date =
+            getTodayDate();
+        const body =
+`AAXX ${day}${observationTime}4
+43150  =`;
+        const recipients =
+            "amsschennai@gmail.com," +
+            "apdata2021@gmail.com," +
+            "MCAMARAVATI.WS@imd.gov.in";
+        const subject =
+            `${observationTime}Z SYNOP OF CWCVSK (43150) DATED ${date}`;
+        openCompose(
+            recipients,
+            subject,
+            body
+        );
+    }
+    function openPPBB(observationTime) {
+        const today = new Date();
+        const day =
+            String(today.getDate()).padStart(2, '0');
+        const date =
+            getTodayDate();
+        const reason =
+            observationTime === "06"
+                ? "NO ASCENT DUE TO LOW CLOUDS"
+                : "NO ASCENT DUE TO NO LANTERENS";
+        const body =
+`PPBB ${day}${observationTime}/
+43150 900// 00000 ${reason}=`;
+        const recipients =
+            "amsschennai@gmail.com," +
+            "apdata2021@gmail.com," +
+            "MCAMARAVATI.WS@imd.gov.in";
+        const subject =
+            `${observationTime}Z PILOT OF CWCVSK (43150) DATED ${date}`;
+        openCompose(
+            recipients,
+            subject,
+            body
+        );
+    }
+    function openSynopPilot(observationTime) {
+        const today = new Date();
+        const day =
+            String(today.getDate()).padStart(2, '0');
+        const date =
+            getTodayDate();
+        const recipients =
+            "amsschennai@gmail.com," +
+            "apdata2021@gmail.com," +
+            "MCAMARAVATI.WS@imd.gov.in";
+        if (observationTime === "06") {
+            const body =
+`AAXX ${day}064
+43150
+PPBB ${day}06/
+43150 900// 00000 NO ASCENT DUE TO LOW CLOUDS=`;
+            const subject =
+                `06Z SYNOP & PILOT OF CWCVSK (43150) DATED ${date}`;
+            openCompose(
+                recipients,
+                subject,
+                body
+            );
+        }
+        else if (observationTime === "18") {
+            const body =
+`AAXX ${day}184
+43150
+PPBB ${day}18/
+43150 900// 00000 NO ASCENT DUE TO NO LANTERENS=`;
+            const subject =
+                `18Z SYNOP & PILOT OF CWCVSK (43150) DATED ${date}`;
+            openCompose(
+                recipients,
+                subject,
+                body
+            );
+        }
+    }
+    function openDailyWeatherParameters() {
+        const subject =
+            `DAILY WEATHER PARAMETERS OF CWC VSK DATED ${getTodayDate()}`;
+        openCompose(
+            "mc.amaravati@gmail.com",
+            subject,
+            "KFA=="
+        );
+    }
+    function openHWSRData() {
+        const subject =
+            `HWSR DATA OF CWC VSK (43150) DATED ${getTodayDate()}`;
+        openCompose(
+            "cwcvsk@gmail.com",
+            subject,
+            "KFA=="
+        );
+    }
+    function openUpperAirMonthly() {
+        const today = new Date();
+        const previousMonth =
+            new Date(
+                today.getFullYear(),
+                today.getMonth() - 1,
+                1
+            );
+        const monthName =
+            previousMonth.toLocaleString(
+                'en-US',
+                {
+                    month: 'long'
+                }
+            );
+        const year =
+            previousMonth.getFullYear();
+        const subject =
+            `MONTHLY UPPER AIR DATA OF CWCVSK(43150) FOR THE MONTH OF ${monthName.toUpperCase()}- ${year}`;
+        const body =
+`Sir/Madam,
+Kindly find the following attachments :
+1. Balloon ascent data 06Z
+2. Balloon ascent data 18 Z
+3. PBO Ascent duration (06z & 18z)
+4. A Table for Frequency of low cloud height.
+Upper Air Monthly report (06z & 18z) could not be generated in the HHDL Processing window as the year ${year} slot is not available to generate the same. This Office requests to update the years beyond 2025 to generate the data in future.`;
+        const recipients =
+            "cs.rmc.chennai@gmail.com," +
+            "dataual@yahoo.co.in," +
+            "ddgmsi@imd.gov.in," +
+            "apdata2021@gmail.com," +
+            "mcamaravati.ws@imd.gov.in," +
+            "dataual@gmail.com," +
+            "pbochennai@gmail.com";
+        openCompose(
+            recipients,
+            subject,
+            body
+        );
+    }
+
+
+</script>
 </body>
 </html>
