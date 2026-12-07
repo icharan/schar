@@ -424,6 +424,11 @@
 </head>
 <body>
 <div class="container">
+
+<div id="dailyNewsHeading">
+    NO SEVERE WEATHER REPORTED IN NEWS PAPERS OF VISAKHAPATNAM AND VIZIANAGARAM DISTRICTS DATED <span id="dailyNewsDate"></span>
+</div>
+
   <div class="utc-area">
     <label for="utc">Observation UTC</label>
     <select id="utc">
@@ -483,6 +488,7 @@
         </div>
       </div>
     </div>
+    
     <!-- Image Box Widget -->
     <div class="tool-box">
       <h3>Reference Image</h3>
@@ -760,7 +766,7 @@ document.getElementById("copyBtn").addEventListener("click", async () => {
       ? "SYNOP report copied."
       : "Copy failed. Please select and copy the report manually.");
   }
-});
+})
 document.getElementById("gmailBtn").addEventListener("click", () => {
   const recipients = [
     "amsschennai@gmail.com",
@@ -1118,6 +1124,16 @@ Upper Air Monthly report (06z & 18z) could not be generated in the HHDL Processi
     }
 
 
+</script>
+
+<script>
+(() => {
+    const today = new Date();
+    const dd = String(today.getDate()).padStart(2, "0");
+    const mm = String(today.getMonth() + 1).padStart(2, "0");
+    const yyyy = today.getFullYear();
+    document.getElementById("dailyNewsDate").textContent = `${dd}.${mm}.${yyyy}`;
+})();
 </script>
 </body>
 </html>
