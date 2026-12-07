@@ -82,6 +82,8 @@ button {
 
 <div class="info">
     Enter time in HHMM format
+    <br>
+    Observation Period: 0000 to 0000 IST
 </div>
 
 <div class="rain-row">
@@ -100,7 +102,8 @@ button {
 </div>
 
 <script>
-const observationStart = 510;
+
+const observationStart = 0;
 const observationLength = 1440;
 
 const periods = document.getElementById("rainPeriods");
@@ -195,7 +198,7 @@ function calculate() {
 
         if (end > observationLength) {
             error = "Row " + (index + 1) +
-                    " is outside the 0830 to next day 0830 observation period.";
+                    " is outside the 0000 to next day 0000 observation period.";
             return;
         }
 
@@ -213,7 +216,7 @@ function calculate() {
 
     if (total > observationLength) {
         output.innerHTML =
-            '<p class="error">Total duration exceeds 24 hours. Check overlapping periods.</p>';
+            '<p class="error">Total duration exceeds 24 hours. Check the entered periods.</p>';
         return;
     }
 
@@ -222,7 +225,6 @@ function calculate() {
         return;
     }
 
-    // Display ONLY total rainfall duration
     output.innerHTML = `
         <div class="result">
             <div class="total">
@@ -242,11 +244,12 @@ document.getElementById("resetButton").addEventListener("click", function() {
         addRow();
     }
 });
- 
+
+// Initially display 5 rows
 for (let i = 0; i < 5; i++) {
     addRow();
 }
+
 </script>
 </body>
 </html>
-  
