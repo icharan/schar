@@ -262,9 +262,18 @@
     background: #18864b;
     color: white;
   }
+  
   button.action-btn:hover {
     filter: brightness(.94);
   }
+  #whatsappBtn {
+    background: #25D366;
+    color: white;
+}
+
+#whatsappBtn:hover {
+    background: #128C7E;
+}
   @media (max-width: 700px) {
     body { margin: 5px; }
     .container { padding: 8px; }
@@ -447,10 +456,11 @@
   <div id="subject"></div>
   <div class="preview-title">Generated SYNOP report</div>
   <div id="report"></div>
-  <div class="buttons">
+<div class="buttons">
     <button id="copyBtn" class="action-btn" type="button">Copy Report</button>
     <button id="gmailBtn" class="action-btn" type="button">Open Gmail</button>
-  </div>
+    <button id="whatsappBtn" class="action-btn" type="button">Send to WhatsApp</button>
+</div>
   <!-- Side-by-side Tools Widget -->
   <div class="tools-wrapper">
     <!-- Two-Input Calculator (Add & Subtract) -->
@@ -781,6 +791,24 @@ document.getElementById("gmailBtn").addEventListener("click", () => {
 });
 renderForm();
 convertTime();
+
+// Send SYNOP Report to WhatsApp
+document.getElementById("whatsappBtn").addEventListener("click", () => {
+
+    const subject = getSubject();
+    const report = getReport();
+
+    const message =
+        subject + "\n\n" +
+        report;
+
+    const whatsappURL =
+        "https://api.whatsapp.com/send?text=" +
+        encodeURIComponent(message);
+
+    window.open(whatsappURL, "_blank");
+
+});
 </script>
 <!-- Rainfall Duration Calculator added below the SYNOP tools -->
 <div id="rainfallTool">
