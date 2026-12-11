@@ -991,6 +991,9 @@ document.getElementById("whatsappBtn").addEventListener("click", () => {
         <button class="upper-air-button" onclick="openUpperAirMonthly()">
             UPPER AIR MONTHLY
         </button>
+        <button class="Emmr" onclick="openEmmr()">
+            Emmr
+        </button>
     </div>
 </div>
 <div class="footer">
@@ -1167,6 +1170,43 @@ Upper Air Monthly report (06z & 18z) could not be generated in the HHDL Processi
             body
         );
     }
+
+
+function openEmmr() {
+    const today = new Date();
+
+    const previousMonth = new Date(
+        today.getFullYear(),
+        today.getMonth() - 1,
+        1
+    );
+
+    const monthName = previousMonth.toLocaleString(
+        'en-US',
+        { month: 'long' }
+    );
+
+    const year = previousMonth.getFullYear();
+
+    const subject =
+        `E-TABULATION OF AUTOGRAPHIC CHARTS OF CWCVSK (43150) FOR THE MONTH OF ${monthName.toUpperCase()}- ${year}`;
+
+    const body =
+`RESPECTED SIR/ MADAM,
+KINDLY FIND THE ATTACHED AUTOGRAPHIC CHARTS TABULATION OF CWC VSK (43150) FOR THE MONTH OF ${monthName.toUpperCase()} ${year}
+==`;
+
+    const recipients =
+        "cshyderabadcs@gmail.com," +
+        "csdatabankhyd@gmail.com," +
+        "MC.AMARAVATI@gmail.com," +
+        "apdata2021@gmail.com," +
+        "mcamaravati.ws@imd.gov.in," +
+        "csmcamaravathi@gmail.com";
+
+    openCompose(recipients, subject, body);
+}
+
 
 
 </script>
